@@ -1,6 +1,6 @@
-# Insurance RAG
+# Chat with PDFs
 
-A local PDF reader for tracing answers back to their sources. The project began with health insurance policy comparisons and now includes a reader for documents with complex layouts, tables and charts.
+Ask questions about your PDFs and follow each citation back to the page it came from. The reader supports complex layouts, tables and charts.
 
 The reader groups passages by subject, keeps table headers with rows, and links search results to page locations. You can search locally or opt into hosted answers that cite the indexed evidence. Check the cited page before relying on an answer. Extraction can miss text and misread rows.
 
