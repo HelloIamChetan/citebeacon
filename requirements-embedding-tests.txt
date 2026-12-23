@@ -1,0 +1,7 @@
+# Test-only ONNX graph construction; no product command imports onnx.
+# Use the existing runtime pins; provision these in an isolated test target.
+onnx==1.23.2
+ml_dtypes==0.7.0
+protobuf==7.36.2
+typing_extensions==4.16.0
+numpy==2.5.5

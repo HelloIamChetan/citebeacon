@@ -1,0 +1,18 @@
+{
+  "backend": "onnx-token-encoder-2",
+  "chunking": {
+    "max_tokens": 256,
+    "version": "product-text-1.1"
+  },
+  "processing": {},
+  "profile": "bge-small.profile.json",
+  "profile_sha256": "2cc4cbb429da6e1cecb474feb756fde7332f9152082f59073271fbee7519839d",
+  "runtime": {
+    "batch_size": 1,
+    "inter_op_threads": 1,
+    "intra_op_threads": 1,
+    "precision": "float32",
+    "provider": "CPUExecutionProvider"
+  },
+  "schema": "learning-embedding-recipe-1"
+}

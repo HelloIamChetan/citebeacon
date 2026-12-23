@@ -1,0 +1,43 @@
+# Insurance RAG
+
+A local PDF reader for tracing answers back to their sources. The project began with health insurance policy comparisons and now includes a reader for documents with complex layouts, tables and charts.
+
+The reader groups passages by subject, keeps table headers with rows, and links search results to page locations. You can search locally or opt into hosted answers that cite the indexed evidence. Check the cited page before relying on an answer. Extraction can miss text and misread rows.
+
+## Try the fictional example
+
+This source snapshot includes nine offline tests. They use invented articles and tables to check how the reader handles long passages, repeated headers and changes of subject. No model, credentials or PDFs are needed for these checks.
+
+From the repository root on macOS with Python 3.13, run
+
+```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-ingestion.txt
+python -m unittest discover -s tests -p test_pdf_chunks.py -v
+```
+
+To open the empty library, run
+
+```sh
+python -m insurance_rag.pdf_reader --indexes --port 8769
+```
+
+Visit [Ask your PDFs](http://127.0.0.1:8769/) on the same machine. Stop the server with Ctrl-C.
+
+## What the snapshot includes
+
+- [PDF reader](insurance_rag/pdf_reader/) contains the browser interface, parsing workers, library and answer generation.
+- [Chunking](insurance_rag/pdf_reader/chunks.py) and [verification](insurance_rag/pdf_reader/verification.py) connect passages to supporting pages.
+- [Indexing](insurance_rag/pdf_reader/magazine_index.py) and [search](insurance_rag/pdf_reader/search.py) combine text and embedding retrieval.
+- [Insurance pipeline](insurance_rag/) includes ingestion, policy comparisons and evidence checks. Workflows tied to specific policy editions are for reference only. Their source files, approval records, comparison profiles and private verification hashes are excluded.
+
+## Local setup beyond the preview
+
+This is a development snapshot. The preview starts without a populated index. Processing and searching new PDFs require additional components that are not bundled.
+
+- The [worker builder](insurance_rag/pdf_reader/build_worker.py) uses macOS sandboxing, code signing and Swift. Check the [tool versions](insurance_rag/inspection_artifacts.py) before building the parser, verification and financial workers with the respective flags `--parser`, `--verify` and `--financial` via `python -m insurance_rag.pdf_reader.build_worker`.
+- Embedding retrieval needs [indexing dependencies](requirements-indexing.txt) and the model files listed in the [BGE profile](config/learning-embeddings/bge-small.profile.json) under `outputs/models/bge-small-en-v1.5/`. The local search backend checks the native Qdrant binary at `tools/qdrant-native/v1.20.2/qdrant`.
+- Hosted answers and optional vision processing can send questions, document excerpts or images to external providers and incur charges. Use fictional documents for experiments and leave hosted features off for local-only work.
+
+No policy PDFs, personal library, saved answers, credentials or prebuilt indexes are distributed here.

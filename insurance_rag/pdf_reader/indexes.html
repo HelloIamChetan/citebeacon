@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="session" content="SESSION_ID">
+<meta name="csrf" content="CSRF_TOKEN">
+<title>Ask your PDFs</title>
+<link rel="preload" href="/crimson-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/indexes.css">
+<script defer src="/indexes.js"></script>
+</head>
+<body>
+<header>
+  <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9Q11 4 2 6v20q8-2 14 2 6-4 14-2V6q-9-2-14 3v19M6 11l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/></svg>PDF reader</strong>
+  <button id="settings" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Sharing and spending</button>
+</header>
+<div class="workspace">
+  <aside id="library" aria-labelledby="title">
+    <div class="row"><h2 id="title">Indexed PDFs</h2>
+      <button id="refresh" aria-label="Refresh indexed PDFs" title="Refresh" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button>
+    </div>
+    <input type="file" id="file" hidden accept=".pdf,application/pdf">
+    <button id="upload" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3M6 9l6-6 6 6M3 15v5h18v-5"/></svg>Upload and index PDF</button>
+    <div id="import" role="status"></div>
+    <p id="uploadError" role="alert"></p>
+    <p role="status" id="status"></p>
+    <div id="list"></div>
+    <a href="#query" class="mobile">Back to question</a>
+  </aside>
+  <main>
+    <div class="row heading"><h1>Ask your PDFs</h1><a class="mobile" href="#library">Library</a></div>
+    <form role="search">
+      <div class="row source">
+        <label for="selection">Source</label>
+        <select id="selection" aria-label="PDFs to search" disabled><option>Loading library…</option></select>
+      </div>
+      <label for="query">Question</label>
+      <textarea id="query" rows="2" placeholder="What would you like to know?" aria-label="Question or keywords" maxlength="500" required></textarea>
+      <div class="actions">
+        <small id="mode"></small>
+        <button class="primary" id="ask" disabled>Ask<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <button id="search" disabled>Search locally</button>
+      </div>
+    </form>
+    <p id="eligible" class="note"></p>
+    <p id="feedback" role="status"></p>
+    <section id="results" aria-label="Search results"></section>
+  </main>
+</div>
+<dialog id="sharing" aria-labelledby="sharingTitle">
+<h2 id="sharingTitle">Answers from your PDFs</h2>
+<p>Ask sends your question and relevant text from eligible PDFs to OpenAI GPT-6 Luna. Excerpts can contain personal details or transcription errors. Original files and page images stay on this Mac.</p>
+<p id="filesToShare"></p>
+<p>This choice covers future uploads. Mark any PDF local only to exclude it. Local search works with sharing off.</p>
+<label for="cap">Monthly limit in US cents (1–100)</label>
+<input id="cap" type="number" min="1" max="100" required>
+<p class="note" id="usage"></p>
+<p id="settingError" role="alert"></p>
+<div class="row"><button id="cancel" autofocus>Cancel</button>
+<button id="off">Turn off</button><button class="primary" id="save"></button></div>
+</dialog>
+<dialog id="importDialog" aria-labelledby="importTitle">
+<h2 id="importTitle">Upload and index PDF</h2>
+<p>Choose one PDF up to 50 MB. Indexing stays on this Mac.</p>
+<label><input type="checkbox" id="private"> Keep this PDF local only</label>
+<p>Local-only PDFs are excluded from OpenAI answers. Other uploads become eligible when sharing is on.</p>
+<div class="row"><button id="cancelUpload" autofocus>Cancel</button><button id="choose" class="primary">Choose PDF</button></div>
+</dialog>
+<dialog id="preview" aria-labelledby="pageTitle">
+<div class="row"><h2 id="pageTitle"></h2><button id="closePage" autofocus>Close</button></div>
+<p id="passage"></p><p role="status" id="pageStatus"></p>
+<canvas id="image" hidden aria-label="Original PDF page"></canvas>
+</dialog>
+</body>
+</html>

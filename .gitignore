@@ -1,0 +1,16 @@
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+/input/
+/outputs/
+/private-eval/
+/test-results/
+/tools/qdrant-native/
+*.pdf
+*.sqlite*
+*.db
+*.onnx
+*.pem
+*.key

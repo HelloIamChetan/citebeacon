@@ -1,0 +1,47 @@
+{
+  "defaults": {
+    "context_limit": 512,
+    "normalization": "l2",
+    "passage_prefix": "",
+    "passage_suffix": "",
+    "pooling": "cls",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "query_suffix": ""
+  },
+  "dimension": 384,
+  "documentation": {
+    "max_context": 512,
+    "path": "../../docs/Local_Embedding_BGE_Context.md",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "sha256": "093004ef8359091cd0d0f410ddc6f30659b5a45b706f3725ecb01d28057cf072"
+  },
+  "files": {
+    "model.onnx": {
+      "bytes": 133093490,
+      "sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+    },
+    "tokenizer.json": {
+      "bytes": 711396,
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    }
+  },
+  "graph": "model.onnx",
+  "inputs": [
+    "input_ids",
+    "attention_mask",
+    "token_type_ids"
+  ],
+  "model_dir": "../../outputs/models/bge-small-en-v1.5",
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "output": "last_hidden_state",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "schema": "learning-embedding-model-1",
+  "tokenizer": "tokenizer.json",
+  "tokens": {
+    "leading": 101,
+    "pad": 0,
+    "padding_side": "right",
+    "trailing": 102,
+    "type_ids": "zeros"
+  }
+}

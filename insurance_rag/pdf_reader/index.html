@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="session" content="SESSION_ID">
+<meta name="csrf" content="CSRF_TOKEN">
+<title>PDF reader</title>
+<link rel="stylesheet" href="/reader.css">
+<script defer src="/reader.js"></script>
+</head>
+<body>
+<header><strong><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M2 2h26v30H2zM8 10h14M8 16h14M8 22h8"/></svg>PDF reader</strong>
+<button id="privacy">Privacy &amp; spending</button></header>
+<main>
+<aside id="library">
+<div class="row"><h2>Library</h2><button id="create">New collection</button></div>
+<select aria-label="Collection" id="collections"></select>
+<div id="drop">
+<input id="files" type="file" multiple accept=".pdf,application/pdf" hidden>
+<button id="add" class="primary">Add PDFs</button>
+<p>or drop them here</p>
+<small>English text PDFs · Up to 50 MB and 4,096 pages each · All pages checked for search · 8 GB library</small>
+<p id="mode"></p>
+</div>
+<p id="progress" role="status"></p>
+<div id="warning" hidden>Future answers can send excerpts from these files.
+<button id="move">Use a local-only collection</button></div>
+<label class="check"><input type="checkbox" id="all">All ready PDFs</label>
+<p id="counts"></p>
+<div id="docs"></div>
+</aside>
+<section id="chat">
+<div class="row"><select aria-label="Saved chat" id="threads"></select><button id="thread">New chat</button></div>
+<div id="log" tabindex="0" aria-label="Conversation">
+<div id="welcome"><h1>Chat with your PDFs</h1>
+<p id="hint">Add an issue to find passages and check them against the original pages.</p></div>
+<div id="turns"></div>
+</div>
+<form id="composer">
+<div class="row"><label for="question" id="scope">Question</label><button id="summarize" type="button">Summarize issue</button></div>
+<textarea id="question" rows="3" maxlength="1000" placeholder="What would you like to find?" required></textarea>
+<div class="row"><small id="active"></small><button id="local">Search locally</button><button id="visual">Find visual page</button><button id="ask">Ask about text</button><button id="magazine" class="primary" aria-describedby="sharing">Ask magazine</button></div>
+<small id="visualStatus" role="status" hidden></small>
+<small id="sharing">Ask magazine sends OpenAI your question and up to four relevant pages. Follow-ups can include your previous question. Masks may miss ads, annotations or watermarks. Summarize issue asks before sharing all eligible pages.</small>
+</form>
+</section>
+<section id="viewer" hidden aria-label="PDF source">
+<div class="row"><button id="back">Back to chat</button><strong id="source"></strong></div>
+<blockquote id="excerpt"></blockquote>
+<div class="row"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+<div id="visualPanel" hidden>
+<p>Check the image below for private details or missed ads. OpenAI receives this image and your question only when you send them. The reader reserves $0.30 against your limit and adjusts it to actual usage.</p>
+<button id="sendImage" class="primary">Send page to OpenAI</button>
+</div>
+<canvas id="raster" aria-label="Page preview"></canvas>
+</section>
+</main>
+<div id="notice" role="alert" hidden></div>
+<dialog id="summaryDialog" aria-labelledby="summaryTitle">
+<h2 id="summaryTitle">Summarize this issue?</h2>
+<p id="summaryIssue"></p>
+<blockquote id="summaryQuestion"></blockquote>
+<p id="summaryCost"></p>
+<p>OpenAI GPT-6 Luna will receive your request and all eligible page images without individual previews. The reader masks detected ads and footers. Other ads, annotations and personal watermarks may still be visible.</p>
+<div class="row"><button id="summaryCancel" autofocus>Cancel</button><button id="summarySend" class="primary">Send and summarize</button></div>
+</dialog>
+<dialog id="settings">
+<h2>Hosted answers</h2>
+<p>Ask about text sends OpenAI GPT-6 Luna your question, relevant excerpts (including OCR) and any needed follow-up terms. This applies to existing and future PDFs in this collection.</p>
+<p>Ask magazine automatically sends the question and up to four masked images from one issue. A follow-up can include your previous magazine question. Each image request reserves $0.30 until usage is known. PDFs stay on this Mac.</p>
+<p>Find visual page lets you preview a single page locally before deciding whether to share it.</p>
+<p>API charges may apply. Turning off hosted answers stops new requests. It cannot recall data already sent.</p>
+<p id="usage"></p>
+<label for="cap">Monthly limit across all collections (USD)</label>
+<input type="number" min="0" step="0.01" id="cap" placeholder="0 stops spending">
+<label class="check"><input id="uncapped" type="checkbox">No monthly limit</label>
+<p id="settingError" role="alert"></p>
+<div class="row"><button id="off">Keep searching locally</button><button id="enable" class="primary">Enable hosted answers</button></div>
+<button id="cancel">Cancel</button>
+</dialog>
+</body>
+</html>

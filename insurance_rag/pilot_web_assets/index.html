@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Insurance RAG · Ask your policies</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Insurance RAG</div>
+      <span class="pilot">Fictional pilot</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="introduction">
+      <h1>Ask your policies.</h1>
+      <p>Get a cited answer from the fictional policies you select.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="conversation">
+        <form id="ask-form" class="composer">
+          <label for="question">Your question</label>
+          <textarea id="question" name="question" rows="3" maxlength="1000" placeholder="What is the daily room-charge limit?" required></textarea>
+          <div class="composer-footer">
+            <div id="examples" class="examples" aria-label="Example questions">
+              <button type="button" class="example" data-question="What daily room-charge limit does each attached document state?">Compare room limits</button>
+              <button type="button" class="example" data-question="Is cashless treatment available?">Cashless treatment</button>
+            </div>
+            <button type="submit" class="primary" id="ask" disabled>Ask question <span class="arrow" aria-hidden="true"></span></button>
+          </div>
+        </form>
+
+        <section class="result" aria-labelledby="answer-heading" id="result">
+          <div class="result-header">
+            <h2 id="answer-heading">Answer</h2>
+            <button id="download" type="button" class="quiet" hidden>Save record</button>
+          </div>
+          <p class="muted" id="run-status" role="status">The answer and its citations will appear here.</p>
+          <div id="answer-content" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <aside class="sources" aria-labelledby="documents-heading">
+        <div class="source-header">
+          <h2 id="documents-heading">Documents</h2>
+          <span id="source-count"></span>
+        </div>
+        <div id="documents" class="document-list" aria-label="Documents to include">
+          <p class="muted">Loading the available policies…</p>
+        </div>
+        <section id="citations" class="citations" aria-labelledby="citations-heading" hidden>
+          <h2 id="citations-heading">Cited passages</h2>
+          <div id="citation-list"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
