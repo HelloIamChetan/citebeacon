@@ -1,4 +1,4 @@
-# Chat with PDFs
+# CiteBeacon
 
 Ask questions about your PDFs and follow each citation back to the page it came from. The reader supports complex layouts, tables and charts.
 
