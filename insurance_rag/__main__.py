@@ -125,7 +125,7 @@ def main() -> int:
     retrieve.add_argument("--run", type=Path, default=Path("outputs/ingestion/seed-owner-confirmed"))
     retrieve.add_argument("--indexes", type=Path, default=Path("outputs/indexes/seed-local-v1"))
     retrieve.add_argument("--model-dir", type=Path, default=Path("outputs/models/bge-small-en-v1.5"))
-    retrieve.add_argument("--plan", choices=("health-guard-gold", "reassure-elite", "both"), required=True)
+    retrieve.add_argument("--plan", choices=("haven-gold", "summit-elite", "both"), required=True)
     lookup = retrieve.add_mutually_exclusive_group(required=True)
     lookup.add_argument("--query")
     lookup.add_argument("--ref", help="Look up an exact reference without semantic fallback.")
@@ -135,7 +135,7 @@ def main() -> int:
     answer.add_argument("--run", type=Path, default=Path("outputs/ingestion/seed-owner-confirmed"))
     answer.add_argument("--indexes", type=Path, default=Path("outputs/indexes/seed-local-v1"))
     answer.add_argument("--model-dir", type=Path, default=Path("outputs/models/bge-small-en-v1.5"))
-    answer.add_argument("--plan", choices=("health-guard-gold", "reassure-elite", "both"), required=True)
+    answer.add_argument("--plan", choices=("haven-gold", "summit-elite", "both"), required=True)
     answer.add_argument("--field", choices=(*ANSWER_FIELDS, "all"), default="all")
     for name in ("catalogue", "compare"):
         edition = commands.add_parser(name, help=f"Build the local edition-profile {name}.")
@@ -188,7 +188,7 @@ def main() -> int:
     hybrid.add_argument('--source-sha256', action='append')
     hybrid.add_argument('--section')
     hybrid.add_argument('--output', type=Path)
-    public = commands.add_parser('prepare-medicare', help='Build a separate audited target for the pinned public transcript.')
+    public = commands.add_parser('prepare-meadow', help='Build a separate audited target for the pinned public transcript.')
     public.add_argument('--config', required=True, type=Path)
     public.add_argument('--output', required=True, type=Path, help='New project folder for local embeddings.')
     attached = commands.add_parser('ask-attached', help='Ask GPT-6 Luna about approved pilot attachments.')
@@ -203,7 +203,7 @@ def main() -> int:
     from .vector_cli import add_commands
     add_commands(commands)
     args = parser.parse_args()
-    if args.command == 'prepare-medicare':
+    if args.command == 'prepare-meadow':
         from .public_policy import prepare
         try:
             print(prepare(args.config, args.output))

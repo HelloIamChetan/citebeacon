@@ -4,14 +4,14 @@ from pathlib import Path
 from . import learning_embeddings as le
 from .chunking import Chunk
 
-EDITION = 'TATA AIG MediCare · TATHLIP26053V042526'
+EDITION = 'Amberfinch Meadow (fictional) · DEMO-MEADOW-001'
 PURPOSE = 'public-transcript-pilot-1'
 CHUNKER = 'transcript-page-lines-1'
 NOTICE = 'Unverified transcript. Check the original PDF before relying on this answer.'
 BASE = le.ROOT / 'outputs/vector-db/unavailable-in-public-snapshot'
 PDF = BASE / 'wording.pdf'
 PACKET = BASE / 'inputs.json'
-SOURCE = BASE / 'medicare-pilot.txt'
+SOURCE = BASE / 'meadow-pilot.txt'
 PDF_SHA = 'unavailable-in-public-snapshot'
 PACKET_SHA = 'unavailable-in-public-snapshot'
 TEXT_SHA = 'unavailable-in-public-snapshot'

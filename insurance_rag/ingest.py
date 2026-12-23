@@ -60,24 +60,24 @@ class Plan:
 
 
 PLANS = {
-    "health-guard-gold": Plan("BAJHLIP26073V082526", "Gold", ("Silver", "Gold", "Platinum")),
-    "reassure-elite": Plan("NBHHLIP27059V022627", "Elite", ("Classic", "Select", "Elite", "Black")),
+    "haven-gold": Plan("DEMO-HAVEN-002", "Gold", ("Silver", "Gold", "Platinum")),
+    "summit-elite": Plan("DEMO-SUMMIT-003", "Elite", ("Classic", "Select", "Elite", "Black")),
 }
 SEEDS = (
-    Source("bajaj-wording", "health-guard-gold", "policy_wording",
+    Source("copperlark-wording", "haven-gold", "policy_wording",
            "unavailable-in-public-snapshot.pdf"),
-    Source("bajaj-cis", "health-guard-gold", "customer_information_sheet",
+    Source("copperlark-cis", "haven-gold", "customer_information_sheet",
            "unavailable-in-public-snapshot.pdf"),
-    Source("niva-wording", "reassure-elite", "policy_wording",
+    Source("lilacgrove-wording", "summit-elite", "policy_wording",
            "unavailable-in-public-snapshot.pdf"),
-    Source("niva-cis", "reassure-elite", "customer_information_sheet",
+    Source("lilacgrove-cis", "summit-elite", "customer_information_sheet",
            "unavailable-in-public-snapshot.pdf"),
 )
 SEED_HASHES = {
-    "bajaj-wording": "unavailable-in-public-snapshot",
-    "bajaj-cis": "unavailable-in-public-snapshot",
-    "niva-wording": "unavailable-in-public-snapshot",
-    "niva-cis": "unavailable-in-public-snapshot",
+    "copperlark-wording": "unavailable-in-public-snapshot",
+    "copperlark-cis": "unavailable-in-public-snapshot",
+    "lilacgrove-wording": "unavailable-in-public-snapshot",
+    "lilacgrove-cis": "unavailable-in-public-snapshot",
 }
 UIN = re.compile(r"\b[A-Z]{3}HL[A-Z]{2}\d{5}V\d{6}\b")
 NUMBER = re.compile(r"(?<!\w)\d+(?:,\d+)*(?:\.\d+)?")
@@ -365,22 +365,22 @@ def expand_table_units(text: str) -> str:
 
 
 def table_rows(doc: dict, page, words, kind: str, preceding_pages) -> list[dict]:
-    is_bajaj = kind == "recharge"
-    headers = ("suminsured", "limit(₹)") if is_bajaj else ("varaint", "categoryclaimedfor", "co-payment")
-    label = "Recharge Benefit" if is_bajaj else "Annexure V co-payments"
-    class_ = "benefits_and_limits" if is_bajaj else "annexures"
+    is_recharge = kind == "recharge"
+    headers = ("suminsured", "limit(₹)") if is_recharge else ("varaint", "categoryclaimedfor", "co-payment")
+    label = "Recharge Benefit" if is_recharge else "Annexure V co-payments"
+    class_ = "benefits_and_limits" if is_recharge else "annexures"
     try:
         table, native = table_on(page, headers)
     except IngestionError:
         return [evidence(doc, page.number+1, label, class_, "", "", None,
                          issues=("table_not_uniquely_aligned",))]
-    if len(native)-1 != (6 if is_bajaj else 12):
+    if len(native)-1 != (6 if is_recharge else 12):
         return [evidence(doc, page.number+1, label, class_, "", "", None, table.bbox,
                          issues=("unexpected_seed_table_row_count",))]
     layout_headers = [box_text(words, cell) for cell in table.rows[0].cells]
     headers_ok = tuple(compact(x) for x in layout_headers) == headers
     platinum = False
-    if is_bajaj:
+    if is_recharge:
         a, b = preceding_pages
         anchor = "COVERS APPLICABLE FOR PLATINUM PLAN ONLY"
         platinum = bool(section(a, anchor) and section(b, anchor))
@@ -394,7 +394,7 @@ def table_rows(doc: dict, page, words, kind: str, preceding_pages) -> list[dict]
                                          for a, b in zip(cells, alt)):
             reasons.append("table_cells_disagree_or_row_unaligned")
         scope = None
-        if is_bajaj:
+        if is_recharge:
             # Scope follows the Platinum-only heading on the preceding page.
             # The layout read supplies a second view, never an owner override.
             key, amount = money_values(alt[0]), money_values(alt[1])
@@ -416,7 +416,7 @@ def table_rows(doc: dict, page, words, kind: str, preceding_pages) -> list[dict]
                 reasons.append("missing_platinum_section_anchor")
         else:
             variant = alt[0].strip()
-            if variant not in PLANS["reassure-elite"].variants or not re.fullmatch(r"\d+\s*%", alt[2].strip()):
+            if variant not in PLANS["summit-elite"].variants or not re.fullmatch(r"\d+\s*%", alt[2].strip()):
                 reasons.append("unparseable_copay_row")
             elif not reasons:
                 scope = Scope((variant,))
@@ -496,14 +496,14 @@ def extract_document(pdf, doc: dict, blob: Path) -> tuple[list[dict], list[dict]
                 spans.append(evidence(doc, n, "Unverified page", "general_conditions",
                                       native, layout, None, issues=tuple(i["code"] for i in safety_pages[n]["issues"]) or ("page_identity_or_text_unverified",)))
                 continue
-            if doc["key"] == "bajaj-wording" and n == 8:
+            if doc["key"] == "copperlark-wording" and n == 8:
                 spans.extend(room_spans(doc, page, native, layout))
-            elif doc["key"] == "bajaj-wording" and n == 11:
+            elif doc["key"] == "copperlark-wording" and n == 11:
                 spans.append(clause(doc, page, native, layout, "Clause 14: Maternity expenses", "benefits_and_limits",
                                     "14. Maternity Expenses", "15. New Born Baby Cover", Scope(("Gold", "Platinum"))))
-            elif doc["key"] == "bajaj-wording" and n == 12:
+            elif doc["key"] == "copperlark-wording" and n == 12:
                 spans.extend(table_rows(doc, page, layout_words(blob, n), "recharge", (native_pages[10], layouts[10])))
-            elif doc["key"] == "bajaj-wording" and n == 15:
+            elif doc["key"] == "copperlark-wording" and n == 15:
                 spans.extend([
                     clause(doc, page, native, layout, "Excl18: Silver maternity exclusion", "exclusions",
                            "14. Maternity (Excl18)", "SECTION D) EXCLUSIONS UNDER THE POLICY-SPECIFIC EXCLUSIONS",
@@ -512,12 +512,12 @@ def extract_document(pdf, doc: dict, blob: Path) -> tuple[list[dict], list[dict]
                            "I. Waiting Period for Maternity Expenses", "II. General Exclusions",
                            Scope(("Gold", "Platinum"))),
                 ])
-            elif doc["key"] == "bajaj-wording" and n == 21:
+            elif doc["key"] == "copperlark-wording" and n == 21:
                 spans.append(clause(doc, page, native, layout, "Optional room rent cap", "options",
                                     "vi. Room Rent capping discount", "vii. Wellness Discount",
                                     Scope(("Gold", "Platinum"), 300_000,
                                           required_options=("room-rent-capping-discount",))))
-            elif doc["key"] == "bajaj-cis" and n == 2:
+            elif doc["key"] == "copperlark-cis" and n == 2:
                 spans.extend([
                     clause(doc, page, native, layout, "CIS Gold and Platinum maternity", "benefits_and_limits",
                            "Maternity Expenses-Medical expenses", "New Born Baby Cover",
@@ -526,12 +526,12 @@ def extract_document(pdf, doc: dict, blob: Path) -> tuple[list[dict], list[dict]
                            "Recharge Benefit", "Optional Cover",
                            Scope(("Platinum",), provenance="inherited:Platinum-only CIS heading")),
                 ])
-            elif doc["key"] == "niva-cis" and n == 1:
+            elif doc["key"] == "lilacgrove-cis" and n == 1:
                 item = clause(doc, page, native, layout, "CIS selected sum insured depends on schedule",
                               "general_conditions", "The Sum Insured opted by you", None, None, preview=True)
                 item["section_path"] = "general_conditions/policy_schedule/sum_insured"
                 spans.append(item)
-            elif doc["key"] == "niva-wording" and n == 62:
+            elif doc["key"] == "lilacgrove-wording" and n == 62:
                 spans.extend(table_rows(doc, page, layout_words(blob, n), "copay", ("", "")))
     return pages, spans
 

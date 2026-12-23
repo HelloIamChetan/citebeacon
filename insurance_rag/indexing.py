@@ -41,8 +41,8 @@ TOPICS = {
     "CIS selected sum insured depends on schedule": "policy schedule sum insured",
 }
 PRODUCTS = {
-    "health-guard-gold": "Bajaj General Health Guard",
-    "reassure-elite": "Niva Bupa ReAssure 3.0",
+    "haven-gold": "Copperlark Haven (fictional)",
+    "summit-elite": "Lilacgrove Summit (fictional)",
 }
 BM25_WEIGHTS = (2.0, 1.5, 1.0, 1.0)
 MAX_TOKENS = 512
@@ -229,7 +229,7 @@ def check_plan_index(folder: Path, chunks: list[dict], vectors) -> dict:
     forbidden = '"Excl18" OR "Recharge" OR "Classic" OR "single private air-conditioned room"'
     if bm25_hits(sql, forbidden):
         raise IndexBuildError("An excluded seed passage appeared in keyword search.")
-    smoke = bm25_hits(sql, "maternity" if chunks[0]["plan"] == "health-guard-gold" else "Elite")
+    smoke = bm25_hits(sql, "maternity" if chunks[0]["plan"] == "haven-gold" else "Elite")
     if not smoke or not set(smoke).issubset(expected):
         raise IndexBuildError("BM25 failed its plan-specific smoke check.")
     return {

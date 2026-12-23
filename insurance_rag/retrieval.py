@@ -30,16 +30,16 @@ STOPWORDS = set("a an and are as at be by can do does for from how i in is it me
 # Exact references are anchored to specific reviewed source locations. Do not
 # infer a clause hit from a number in a body, footnote, or embedding result.
 APPROVED_REFERENCES = {
-    "health-guard-gold": {
+    "haven-gold": {
         "clause:c1": ("Gold and Platinum upper room band", "ICU expenses", "Room charges and exceptions"),
         "clause:c14": ("Clause 14: Maternity expenses", "CIS Gold and Platinum maternity"),
     },
-    "reassure-elite": {
+    "summit-elite": {
         "annexure:v": tuple(f"Annexure V co-payments row {i}" for i in range(9, 13)),
     },
 }
 APPROVED_LINKS = {
-    "health-guard-gold": {
+    "haven-gold": {
         "Gold and Platinum upper room band": (("Room charges and exceptions", "conditional room-charge rule and exceptions"),),
         "Room charges and exceptions": (("Gold and Platinum upper room band", "room band referenced by the deduction rule"),),
         "Clause 14: Maternity expenses": (
@@ -49,7 +49,7 @@ APPROVED_LINKS = {
         "Gold and Platinum maternity waiting period": (("Clause 14: Maternity expenses", "related benefit and schedule conditions"),),
         "CIS Gold and Platinum maternity": (("Clause 14: Maternity expenses", "policy wording for the summarized benefit"),),
     },
-    "reassure-elite": {
+    "summit-elite": {
         "Annexure V co-payments row 11": (("Annexure V co-payments row 12", "companion room category row in the Elite table"),),
         "Annexure V co-payments row 12": (("Annexure V co-payments row 11", "companion room category row in the Elite table"),),
     },

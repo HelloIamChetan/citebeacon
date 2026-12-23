@@ -64,7 +64,7 @@ ROOM_NO_DIFFERENTIAL_EXPENSES = Quote(
 )
 SCHEDULE = Quote("CIS selected sum insured depends on schedule", "The Sum Insured opted by you is mentioned in the Policy Schedule.")
 MATERNITY_TERM = Quote(
-    "Clause 14: Maternity expenses", "Waiting period of 72 months as mentioned in the Policy Schedule would apply from the date of issuance of the first Health Guard Policy with Us."
+    "Clause 14: Maternity expenses", "Waiting period of 72 months as mentioned in the Policy Schedule would apply from the date of issuance of the first Haven Policy with Us."
 )
 MATERNITY_PORTABILITY = Quote(
     "Clause 14: Maternity expenses", "If the Insured Person is continuously covered without any break as defined under the portability norms of the extant IRDAI (Health Insurance) Regulations, then waiting period for the same would be reduced to the extent of prior coverage where Insured Person is having policy with Maternity Expense benefit."
@@ -129,7 +129,7 @@ FIELDS = {
         Part("maternity_context", "maternity waiting period and portability conditions clause C.14",
              "The applicable maternity waiting-period conditions are missing from the approved passages.", {
                  GOLD: Rule(
-                     "The Gold maternity wording states a 72-month waiting period tied to the first Health Guard policy. The wording describes reduced waiting for continuous prior coverage under portability when the prior policy included maternity benefits. The related exclusion has an exception for diagnostically proved, medically certified life-threatening ectopic pregnancy.",
+                     "The Gold maternity wording states a 72-month waiting period tied to the first Haven policy. The wording describes reduced waiting for continuous prior coverage under portability when the prior policy included maternity benefits. The related exclusion has an exception for diagnostically proved, medically certified life-threatening ectopic pregnancy.",
                      (MATERNITY_TERM, MATERNITY_PORTABILITY, MATERNITY_ECTOPIC),
                  ),
              }, only_plan=GOLD),

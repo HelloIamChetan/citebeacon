@@ -47,7 +47,7 @@ async function loadDocuments() {
     if (result.transcript_warning) {
       transcriptWarning = result.transcript_warning;
       document.querySelector('.pilot').textContent = 'Public policy pilot';
-      document.querySelector('h1').textContent = 'Ask about TATA AIG MediCare';
+      document.querySelector('h1').textContent = 'Ask about Amberfinch Meadow (fictional)';
       document.querySelector('.introduction p').textContent =
         'This unverified transcript covers 49 pages. OpenAI receives the full text and your question. Use fictional examples and leave out personal details.';
       question.placeholder = 'What happens if I choose a room above my entitlement?';
