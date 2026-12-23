@@ -25,3 +25,12 @@ __pycache__/
 /credentials*.json
 *.p12
 *.pfx
+
+# Local policy data, approval records and machine-specific runtime settings
+/insurance_rag/approvals/
+/insurance_rag/profiles/
+/config/ocr-runtime-lock.json
+/config/vector-db/*.local.*
+/tools/ocr-runtime/
+*.bundle
+*.patch

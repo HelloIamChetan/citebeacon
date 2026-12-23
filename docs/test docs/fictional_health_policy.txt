@@ -1,0 +1,62 @@
+MEADOW HEALTH BASIC - FICTIONAL INSURANCE POLICY
+Document ID: DEMO-HEALTH-001
+Version: 1.0
+
+This policy and its insurer are entirely fictional. This document is a learning
+fixture, not a real insurance contract or an offer of insurance.
+
+1. POLICY SUMMARY
+Insurer: Meadow Example Insurance Company (fictional).
+Plan: Meadow Health Basic.
+Insured person: One fictional adult, age 30 at the policy start date.
+Policy period: 1 January 2027 through 31 December 2027, inclusive.
+Coverage area: India only.
+Sum insured: INR 500,000 for the entire policy period.
+The sum insured is the maximum total amount payable across all covered claims.
+It does not reset after a claim and has no restoration benefit.
+
+2. HOSPITAL COVERAGE
+Medically necessary inpatient treatment for illness or accidental injury is
+covered when the hospital stay lasts at least 24 consecutive hours.
+Covered expenses include the hospital room, nursing, treating doctor's fees,
+prescribed medicines used during the stay, and diagnostic tests during the stay.
+Room charges are covered up to INR 5,000 per day. Room charges above that limit
+are paid by the insured person; other covered expenses are not reduced because
+of the room selected. All payments also count toward the remaining sum insured.
+Stays shorter than 24 hours and outpatient consultations are not covered.
+
+3. EXPENSES BEFORE AND AFTER HOSPITALIZATION
+Prescribed consultations, medicines and diagnostic tests for the same condition
+are covered during the 30 calendar days before admission and 60 calendar days
+after discharge, only if the associated hospitalization claim is covered.
+These payments share the same sum insured; they are not additional coverage.
+
+4. WAITING PERIODS
+Illness treatment is not covered during the first 30 calendar days of coverage
+(1 January through 30 January 2027, inclusive). Accidental injury treatment has
+no waiting period and is covered from 1 January 2027.
+A pre-existing condition means an illness diagnosed before the policy starts.
+Treatment related to a pre-existing condition is excluded for this entire
+policy period. The accident exception does not override this exclusion.
+
+5. EXCLUSIONS
+The policy does not cover maternity or childbirth, cosmetic treatment,
+routine health checkups, dental treatment, or treatment outside India.
+These exclusions apply even when a hospital stay lasts 24 hours or longer.
+
+6. COST SHARING
+There is no deductible and no co-payment on covered expenses.
+The insured person pays excluded expenses, room charges above the daily limit,
+and any expenses beyond the remaining sum insured.
+
+7. CLAIMS
+Claims are reimbursement only: the insured person pays the hospital first.
+Submit the claim within 30 calendar days after discharge. Include the completed
+claim form, itemized hospital bills, payment receipts and discharge summary.
+For covered post-hospitalization expenses incurred after the initial claim,
+submit a supplementary claim within 30 calendar days after each expense.
+Cashless treatment is not available under this fictional plan.
+
+8. INFORMATION NOT PROVIDED
+This document does not specify the premium, renewal terms, or claim processing
+time. An answer based only on this document must leave those details unknown.

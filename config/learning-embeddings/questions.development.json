@@ -1,0 +1,29 @@
+{
+  "label_status": "author-labelled-development",
+  "questions": [
+    {
+      "id": "room-limit",
+      "ranges": [
+        [
+          1024,
+          1073
+        ]
+      ],
+      "split": "development",
+      "text": "What is the daily room-charge limit?"
+    },
+    {
+      "id": "cashless",
+      "ranges": [
+        [
+          2982,
+          3044
+        ]
+      ],
+      "split": "development",
+      "text": "Is cashless treatment available?"
+    }
+  ],
+  "schema": "learning-questions-1",
+  "source_sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d"
+}

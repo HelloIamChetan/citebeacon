@@ -1,0 +1,21 @@
+# Native template only. The runtime helper writes absolute per-instance paths.
+telemetry_disabled: true
+log_level: WARN
+storage:
+  storage_path: outputs/vector-db/live
+  snapshots_path: outputs/vector-db/snapshots
+  snapshots_config:
+    snapshots_storage: local
+  on_disk_payload: true
+  performance:
+    max_search_threads: 2
+    optimizer_cpu_budget: 2
+service:
+  host: 127.0.0.1
+  http_port: 6333
+  grpc_port: null
+  max_workers: 2
+  enable_cors: false
+  enable_static_content: false
+cluster:
+  enabled: false

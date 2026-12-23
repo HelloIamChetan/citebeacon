@@ -1,0 +1,683 @@
+{
+  "spans": [
+    {
+      "id": "room-head",
+      "text": "Daily room reimbursement in credits per night.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 1,
+      "type": "context",
+      "parent": "room-head",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "room-gold",
+      "text": "Gold daily room reimbursement is capped at 240 credits.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 1,
+      "type": "row",
+      "parent": "room-gold",
+      "variant": "gold",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": [
+        {
+          "source": "room-gold",
+          "target": "room-head",
+          "support": "room-gold",
+          "type": "table context",
+          "variant": "all",
+          "required": true,
+          "verified_by": "fictional fixture author"
+        },
+        {
+          "source": "room-gold",
+          "target": "room-note",
+          "support": "room-gold",
+          "type": "qualification",
+          "variant": "gold",
+          "required": true,
+          "verified_by": "fictional fixture author"
+        }
+      ]
+    },
+    {
+      "id": "room-silver",
+      "text": "Silver daily room reimbursement is capped at 100 credits.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 1,
+      "type": "row",
+      "parent": "room-silver",
+      "variant": "silver",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": [
+        {
+          "source": "room-silver",
+          "target": "room-head",
+          "support": "room-silver",
+          "type": "table context",
+          "variant": "all",
+          "required": true,
+          "verified_by": "fictional fixture author"
+        }
+      ]
+    },
+    {
+      "id": "room-note",
+      "text": "Gold room claims require a continuous admission of 24 hours.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 2,
+      "type": "context",
+      "parent": "room-note",
+      "variant": "gold",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "transport",
+      "text": "Scheduled ambulance transport is reimbursed when ordered by dispatch.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 1,
+      "type": "clause",
+      "parent": "transport",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": [
+        {
+          "source": "transport",
+          "target": "gold-air",
+          "support": "transport",
+          "type": "qualification",
+          "variant": "gold",
+          "required": true,
+          "verified_by": "fictional fixture author"
+        }
+      ]
+    },
+    {
+      "id": "gold-air",
+      "text": "Dispatch ordered ambulance trips exclude aircraft transport under Gold.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 1,
+      "type": "context",
+      "parent": "gold-air",
+      "variant": "gold",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "benefit",
+      "text": "Emergency physiotherapy benefit reimburses the treating hospital.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 1,
+      "type": "clause",
+      "parent": "therapy",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "gold-part",
+      "text": "Gold also pays for prescribed home stretching equipment.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 1,
+      "type": "clause",
+      "parent": "therapy",
+      "variant": "gold",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "exception",
+      "text": "Emergency physiotherapy excludes injuries from competitive racing.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 2,
+      "type": "clause",
+      "parent": "therapy",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "exclude-head",
+      "text": "The following services are excluded from coverage.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 3,
+      "type": "context",
+      "parent": "exclude-head",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "spa",
+      "text": "Spa and thermal wellness treatments.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 3,
+      "type": "item",
+      "parent": "spa",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": [
+        {
+          "source": "spa",
+          "target": "exclude-head",
+          "support": "spa",
+          "type": "lead-in",
+          "variant": "all",
+          "required": true,
+          "verified_by": "fictional fixture author"
+        }
+      ]
+    },
+    {
+      "id": "dental",
+      "text": "Dental examinations are reimbursed once each calendar year.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 3,
+      "type": "clause",
+      "parent": "dental",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "dental-old",
+      "text": "Dental examinations are reimbursed three times per year.",
+      "document": "cedar",
+      "edition": "v0",
+      "role": "wording",
+      "page": 3,
+      "type": "clause",
+      "parent": "dental-old",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "room-summary",
+      "text": "Gold daily room reimbursement is capped at 500 credits.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "cis",
+      "page": 1,
+      "type": "clause",
+      "parent": "room-summary",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "equipment",
+      "text": "Mobility equipment rental is covered with the mobility add-on.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 4,
+      "type": "clause",
+      "parent": "equipment",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [
+        "mobility"
+      ],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "equipment-band",
+      "text": "Equipment rental under the mobility add-on is limited to 80 credits per month for the upper cover band.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 4,
+      "type": "row",
+      "parent": "equipment-band",
+      "variant": "all",
+      "minimum": 500,
+      "maximum": 9999,
+      "options": [
+        "mobility"
+      ],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    },
+    {
+      "id": "rehab",
+      "text": "Rehabilitation allowance amount is specified in missing Schedule R.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 4,
+      "type": "clause",
+      "parent": "rehab",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": [
+        {
+          "source": "rehab",
+          "target": "missing-schedule",
+          "support": "rehab",
+          "type": "qualification",
+          "variant": "all",
+          "required": true,
+          "verified_by": "fictional fixture author"
+        }
+      ]
+    },
+    {
+      "id": "medication",
+      "text": "Prescribed travel medication is reimbursed. Keep a signed prescription and the original invoice for every claim involving medications obtained outside the primary district.",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "page": 5,
+      "type": "clause",
+      "parent": "medication",
+      "variant": "all",
+      "minimum": 0,
+      "maximum": 9999,
+      "options": [],
+      "scope_provenance": "hand-authored fictional schedule",
+      "links": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "gold-room",
+      "text": "Gold daily room reimbursement capped credits continuous admission",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "gold",
+      "amount": 500,
+      "options": [],
+      "gold": [
+        [
+          "room-gold",
+          0,
+          29
+        ],
+        [
+          "room-gold",
+          43,
+          54
+        ],
+        [
+          "room-head",
+          28,
+          45
+        ],
+        [
+          "room-note",
+          27,
+          59
+        ]
+      ],
+      "qualifier_spans": [
+        "room-note",
+        "room-head"
+      ],
+      "numeric": true
+    },
+    {
+      "id": "silver-room",
+      "text": "Silver daily room reimbursement capped credits",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "silver",
+      "amount": 500,
+      "options": [],
+      "gold": [
+        [
+          "room-silver",
+          0,
+          31
+        ],
+        [
+          "room-silver",
+          45,
+          56
+        ],
+        [
+          "room-head",
+          28,
+          45
+        ]
+      ],
+      "qualifier_spans": [
+        "room-head"
+      ],
+      "numeric": true
+    },
+    {
+      "id": "silver-transport",
+      "text": "Scheduled ambulance transport reimbursed dispatch",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "silver",
+      "amount": 500,
+      "options": [],
+      "gold": [
+        [
+          "transport",
+          33,
+          68
+        ]
+      ],
+      "qualifier_spans": [],
+      "numeric": false
+    },
+    {
+      "id": "gold-transport",
+      "text": "Scheduled ambulance transport reimbursed dispatch",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "gold",
+      "amount": 500,
+      "options": [],
+      "gold": [
+        [
+          "transport",
+          33,
+          68
+        ],
+        [
+          "gold-air",
+          33,
+          59
+        ]
+      ],
+      "qualifier_spans": [
+        "gold-air"
+      ],
+      "numeric": false
+    },
+    {
+      "id": "mixed-clause",
+      "text": "Emergency physiotherapy benefit reimburses treating hospital",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "silver",
+      "amount": 500,
+      "options": [],
+      "gold": [
+        [
+          "benefit",
+          32,
+          64
+        ],
+        [
+          "exception",
+          24,
+          65
+        ]
+      ],
+      "qualifier_spans": [
+        "exception"
+      ],
+      "numeric": false
+    },
+    {
+      "id": "gold-clause",
+      "text": "Emergency physiotherapy benefit reimburses treating hospital",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "gold",
+      "amount": 500,
+      "options": [],
+      "gold": [
+        [
+          "benefit",
+          32,
+          64
+        ],
+        [
+          "gold-part",
+          10,
+          55
+        ],
+        [
+          "exception",
+          24,
+          65
+        ]
+      ],
+      "qualifier_spans": [
+        "exception",
+        "gold-part"
+      ],
+      "numeric": false
+    },
+    {
+      "id": "spa",
+      "text": "Spa thermal wellness treatments excluded",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "silver",
+      "amount": 500,
+      "options": [],
+      "gold": [
+        [
+          "spa",
+          0,
+          35
+        ],
+        [
+          "exclude-head",
+          27,
+          49
+        ]
+      ],
+      "qualifier_spans": [
+        "exclude-head"
+      ],
+      "numeric": false
+    },
+    {
+      "id": "two-groups",
+      "text": "Dental examinations calendar year and Silver daily room reimbursement",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "silver",
+      "amount": 500,
+      "options": [],
+      "gold": [
+        [
+          "dental",
+          35,
+          58
+        ],
+        [
+          "room-silver",
+          45,
+          56
+        ],
+        [
+          "room-head",
+          28,
+          45
+        ]
+      ],
+      "qualifier_spans": [
+        "room-head"
+      ],
+      "numeric": false
+    },
+    {
+      "id": "mobility-boundary",
+      "text": "Equipment rental mobility 80 credits per month upper cover band",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "silver",
+      "amount": 500,
+      "options": [
+        "mobility"
+      ],
+      "gold": [
+        [
+          "equipment-band",
+          57,
+          77
+        ]
+      ],
+      "qualifier_spans": [],
+      "numeric": true
+    },
+    {
+      "id": "mobility-low",
+      "text": "Mobility equipment rental covered add-on",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "silver",
+      "amount": 499,
+      "options": [
+        "mobility"
+      ],
+      "gold": [
+        [
+          "equipment",
+          19,
+          36
+        ]
+      ],
+      "qualifier_spans": [],
+      "numeric": false
+    },
+    {
+      "id": "option-off",
+      "text": "mobility equipment rental add-on",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "silver",
+      "amount": 500,
+      "options": [],
+      "gold": [],
+      "qualifier_spans": [],
+      "numeric": false,
+      "gap": "no_eligible_match",
+      "gap_span": null
+    },
+    {
+      "id": "missing-companion",
+      "text": "Rehabilitation allowance amount Schedule R",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "silver",
+      "amount": 500,
+      "options": [],
+      "gold": [],
+      "qualifier_spans": [],
+      "numeric": false,
+      "gap": "missing_or_ineligible_companion",
+      "gap_span": "rehab"
+    },
+    {
+      "id": "sentence-split",
+      "text": "Prescribed travel medication reimbursed signed prescription",
+      "document": "cedar",
+      "edition": "v1",
+      "role": "wording",
+      "variant": "silver",
+      "amount": 500,
+      "options": [],
+      "gold": [
+        [
+          "medication",
+          11,
+          42
+        ],
+        [
+          "medication",
+          51,
+          95
+        ]
+      ],
+      "qualifier_spans": [
+        "medication"
+      ],
+      "numeric": false
+    }
+  ]
+}

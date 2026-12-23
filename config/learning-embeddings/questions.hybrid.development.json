@@ -1,0 +1,73 @@
+{
+  "label_status": "author-labelled-development",
+  "questions": [
+    {
+      "id": "room-limit",
+      "ranges": [
+        [
+          1024,
+          1073
+        ]
+      ],
+      "split": "development",
+      "text": "What is the daily room-charge limit?"
+    },
+    {
+      "id": "cashless",
+      "ranges": [
+        [
+          2982,
+          3044
+        ]
+      ],
+      "split": "development",
+      "text": "Is cashless treatment available?"
+    },
+    {
+      "id": "policy-id",
+      "text": "DEMO-HEALTH-001",
+      "split": "development",
+      "ranges": [
+        [
+          49,
+          77
+        ]
+      ]
+    },
+    {
+      "id": "maternity-paraphrase",
+      "text": "Can I get money back for giving birth?",
+      "split": "development",
+      "ranges": [
+        [
+          2164,
+          2234
+        ]
+      ]
+    },
+    {
+      "id": "maternity-covered",
+      "text": "Is maternity covered?",
+      "split": "development",
+      "ranges": [
+        [
+          2164,
+          2234
+        ]
+      ]
+    },
+    {
+      "id": "exclusion-common-terms",
+      "text": "What is not covered?",
+      "split": "development",
+      "ranges": [
+        [
+          2164,
+          2305
+        ]
+      ]
+    }
+  ],
+  "schema": "learning-questions-1",
+  "source_sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d"
+}

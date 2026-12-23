@@ -1,0 +1,24 @@
+{
+  "purpose": "fictional-fixtures-only",
+  "snapshot_sha256": "f7c00adff8f7ed264fdb53e7a632bfa005633bcc680f08431ab3868841fbdc2f",
+  "members": {
+    "room-head": "773dcad9d6738bfe7c9a7a6bd2f03174000d6ff237c0b8e91262f5be69bef69a",
+    "room-gold": "57731d9f33a8d2d14bef14388fbea7cff92f48b5c9a2177feb97ecff539fea63",
+    "room-silver": "2938673cf8be731737ab9ddeecb0c8ecbb4869dff1c0575c3eb430c8d34bed99",
+    "room-note": "d170df16cec6ec2f37fc9a49fe14b187891dce8dfcad37e38825c8d773cc84f9",
+    "transport": "1e1c4adda2cf91960712855b6b1bd68006a926b06f4a7146000697cda53aff63",
+    "gold-air": "733e35f80d7051be35331ce92c695a8acf355de8d2bcf967cbbbecf915bc77a4",
+    "benefit": "7e85669d691a3b06fdbedfcab5ccfb95f53d67a4a1acf012fe739a9a0de40680",
+    "gold-part": "f665412e4b28d43958b2225c78f4e931dd98bbd4e51039c739f6c7fff6769357",
+    "exception": "41c963a54d31b9b6624b8c734b804d0f83060cc424a131d4661179a51118c7cd",
+    "exclude-head": "888793bf471988b6e6102c57fa1d3aab8f2656d917dc4f668d044bb36ec29288",
+    "spa": "183671fdb15a47580920a41dabdf123744e47ebc72e666e296ee033eefad6dda",
+    "dental": "c292efea2d226c7a8441f5ee5a8ab8093de1e4fdfa8d3a538a53bf27e2c13785",
+    "dental-old": "87043c487efab64dbebb7f2fc80543756ae2a3ebab71a9e4fe6b76d9b42c23cc",
+    "room-summary": "bd222ddba639100d07ea728513fdbb5f9ed9896c78970910ed693abcb117e511",
+    "equipment": "468ee1dce9b9768e2eaada28226757a275175405df580d5562005b40a004858d",
+    "equipment-band": "befda50fd83a847e58a1e0e130dc2287595aaa2e74a02b89e284a486fb4dd701",
+    "rehab": "d64e00e79c7132f7e39f581b483a045a34faaacd96c4e0bef8cb8ab0fc4cc3ad",
+    "medication": "afaf3d05fb6d811b7175bc9d86a02fc75239020e6c69d73ffd34562c9146ac96"
+  }
+}

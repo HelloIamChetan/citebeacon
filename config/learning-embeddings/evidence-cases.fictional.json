@@ -1,0 +1,129 @@
+{
+  "schema": "evidence-cases-1",
+  "source": {
+    "path": "docs/test docs/fictional_health_policy.txt",
+    "label": "Meadow Health Basic \u2014 DEMO-HEALTH-001 (fictional)",
+    "sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d"
+  },
+  "expected_build": {
+    "uuid": "00000000-0000-4000-8000-000000000001",
+    "ready_sha256": "7e121aa7c3ca3954803a7efc1147ffb59e8b71a13ad9ea1d5b00d1d135bf19ff"
+  },
+  "cases": [
+    {
+      "id": "room-limit",
+      "question": "What is the daily room-charge limit?",
+      "source_sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d",
+      "parts": [
+        {
+          "id": "limit",
+          "description": "Daily room-charge amount and unit",
+          "kind": "answerable",
+          "ranges": [
+            [
+              1024,
+              1073
+            ]
+          ]
+        }
+      ],
+      "block": null,
+      "verification": {
+        "verifier": "Fictional fixture",
+        "date": "2026-12-05",
+        "source_sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d",
+        "scope": "room-limit",
+        "outcome": "verified"
+      }
+    },
+    {
+      "id": "preexisting-cashless",
+      "question": "Is treatment related to a pre-existing condition excluded, and is cashless treatment available?",
+      "source_sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d",
+      "parts": [
+        {
+          "id": "preexisting",
+          "description": "Treatment of pre-existing conditions and applicable caveats",
+          "kind": "answerable",
+          "ranges": [
+            [
+              1839,
+              2148
+            ]
+          ]
+        },
+        {
+          "id": "cashless",
+          "description": "Cashless treatment availability",
+          "kind": "answerable",
+          "ranges": [
+            [
+              2982,
+              3044
+            ]
+          ]
+        }
+      ],
+      "block": null,
+      "verification": {
+        "verifier": "Fictional fixture",
+        "date": "2026-12-05",
+        "source_sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d",
+        "scope": "preexisting-cashless",
+        "outcome": "verified"
+      }
+    },
+    {
+      "id": "maternity",
+      "question": "Is maternity covered?",
+      "source_sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d",
+      "parts": [
+        {
+          "id": "coverage",
+          "description": "Maternity coverage and applicable caveats",
+          "kind": "answerable",
+          "ranges": [
+            [
+              2164,
+              2380
+            ]
+          ]
+        }
+      ],
+      "block": null,
+      "verification": {
+        "verifier": "Fictional fixture",
+        "date": "2026-12-05",
+        "source_sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d",
+        "scope": "maternity",
+        "outcome": "verified"
+      }
+    },
+    {
+      "id": "premium",
+      "question": "What is the exact premium?",
+      "source_sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d",
+      "parts": [
+        {
+          "id": "premium",
+          "description": "Exact premium",
+          "kind": "not_specified",
+          "ranges": [
+            [
+              3074,
+              3230
+            ]
+          ]
+        }
+      ],
+      "block": null,
+      "verification": {
+        "verifier": "Fictional fixture",
+        "date": "2026-12-05",
+        "source_sha256": "7574fd4e764e4128f4cfedc710a8a3e5dabb4a43bd4900be5dbbd3a3441e007d",
+        "scope": "premium",
+        "outcome": "verified"
+      }
+    }
+  ]
+}
