@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refresh CiteBeacon primer"
+  short_description: "Rebuild and verify the public reader guide"
+  default_prompt: "Use $refresh-primer to refresh the CiteBeacon guide from verified public docs."

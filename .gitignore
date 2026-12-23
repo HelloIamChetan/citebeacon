@@ -14,3 +14,14 @@ __pycache__/
 *.onnx
 *.pem
 *.key
+
+# Private working material and local service credentials
+/.claude/settings.local.json
+/.claude/projects/
+/private/
+/notes/
+/exports/
+/analytics/
+/credentials*.json
+*.p12
+*.pfx
